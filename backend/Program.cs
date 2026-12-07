@@ -108,6 +108,8 @@ builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
+await app.ApplyMigrationsAsync();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

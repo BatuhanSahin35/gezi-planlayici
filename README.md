@@ -50,15 +50,16 @@ Backend katmanları tek yönlü bağımlıdır: `Controllers → Services → Ex
 
 - [.NET 9 SDK](https://dotnet.microsoft.com/download)
 - [Node.js 20+](https://nodejs.org/) ve npm
-- EF Core CLI: `dotnet tool install --global dotnet-ef`
 
 ### 1. Backend
 
 ```bash
 cd backend
-dotnet ef database update            # SQLite veritabanını (gezi.db) oluşturur
 dotnet run --launch-profile http     # http://localhost:5094
 ```
+
+SQLite veritabanı (`gezi.db`) ilk açılışta otomatik oluşturulur; bekleyen migration'lar her açılışta
+uygulanır.
 
 Swagger arayüzü geliştirme ortamında http://localhost:5094/swagger adresinde açılır.
 
