@@ -16,8 +16,18 @@ dotnet build                        # build
 dotnet run --launch-profile http    # run on http://localhost:5094 (no dev cert needed)
 dotnet run --launch-profile https   # run on https://localhost:7232 (requires `dotnet dev-certs https --trust`)
 ```
-No test project exists yet. When adding one, use `dotnet test` (optionally with `--filter` to run a
-single test).
+### Backend tests (`tests/GeziPlanlayici.Api.Tests/`, xUnit)
+```
+cd tests/GeziPlanlayici.Api.Tests
+dotnet test                                          # all tests
+dotnet test --filter "FullyQualifiedName~TripPlanner" # subset
+```
+The test project lives outside `backend/` on purpose: the Web SDK globs every `.cs` file under the
+project folder, so a nested test project would be compiled into the API. The API grants
+`InternalsVisibleTo` to the tests (for `internal` helpers like `CityKeyNormalizer`), and `Program.cs` ends
+with `public partial class Program;` for `WebApplicationFactory<Program>`. Integration tests
+(`Integration/GeziApiFactory`) force mock mode and point SQLite at a temp file, so they never touch the
+local `gezi.db`.
 
 **`backend.sln`:** an IDE (Visual Studio/Rider) may auto-generate this file alongside the `.csproj`. When
 both exist, bare `dotnet build`/`dotnet run` fail with `MSB1011` ("multiple project or solution files") —

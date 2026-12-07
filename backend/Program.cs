@@ -128,3 +128,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Entegrasyon testlerindeki WebApplicationFactory<Program> için Program'ı public yapar.
+public partial class Program;

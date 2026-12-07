@@ -38,6 +38,7 @@ gezi-planlayici/
 │       ├── components/    # sihirbaz adımları ve kartlar
 │       ├── context/       # TripContext (sihirbaz durumu)
 │       └── lib/api.ts     # tek fetch sarmalayıcısı
+├── tests/      # GeziPlanlayici.Api.Tests (xUnit)
 └── docs/       # proje spesifikasyonu
 ```
 
@@ -109,5 +110,6 @@ dönüştürülür.
 |-------|-------|----------|
 | `backend/`  | `dotnet build` | Derleme |
 | `backend/`  | `dotnet run --launch-profile https` | HTTPS ile çalıştırma (`dotnet dev-certs https --trust` gerekir) |
+| `tests/GeziPlanlayici.Api.Tests/` | `dotnet test` | Backend birim + entegrasyon testleri (xUnit) |
 | `frontend/` | `npm run build` | Tip kontrolü + üretim derlemesi |
 | `frontend/` | `npm run lint` | ESLint |

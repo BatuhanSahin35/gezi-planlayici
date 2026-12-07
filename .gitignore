@@ -8,3 +8,8 @@
 Thumbs.db
 .vs/
 .idea/
+
+# .NET build outputs
+bin/
+obj/
+TestResults/
