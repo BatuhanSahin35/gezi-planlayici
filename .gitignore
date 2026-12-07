@@ -1,0 +1,10 @@
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vs/
+.idea/

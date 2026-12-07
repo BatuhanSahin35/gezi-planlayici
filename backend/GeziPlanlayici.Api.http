@@ -1,0 +1,22 @@
+@GeziPlanlayici.Api_HostAddress = http://localhost:5094
+
+GET {{GeziPlanlayici.Api_HostAddress}}/api/attractions?city=Roma
+Accept: application/json
+
+###
+
+GET {{GeziPlanlayici.Api_HostAddress}}/api/restaurants?city=Roma
+Accept: application/json
+
+###
+
+POST {{GeziPlanlayici.Api_HostAddress}}/api/trips/plan
+Content-Type: application/json
+
+{
+  "trip": { "city": "Roma", "days": 3, "hotel": "Hotel Roma Centro" },
+  "selectedAttractionIds": [],
+  "selectedRestaurantIds": []
+}
+
+###

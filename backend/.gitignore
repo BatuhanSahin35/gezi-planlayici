@@ -1,0 +1,20 @@
+## .NET build outputs
+bin/
+obj/
+
+## User-specific files
+*.user
+*.suo
+
+## Rider / VS
+.vs/
+.idea/
+
+## Environment / secrets
+appsettings.*.local.json
+*.env
+
+## SQLite (local dev database)
+*.db
+*.db-shm
+*.db-wal
